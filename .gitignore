@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.db
+*.sqlite3
+*.bin
+*.safetensors
+*.pt
+venv/
+.venv/
+models/
+.cache/
