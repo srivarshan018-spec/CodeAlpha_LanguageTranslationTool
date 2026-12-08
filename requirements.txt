@@ -1,0 +1,10 @@
+customtkinter
+googletrans==4.0.2
+gTTS
+Pillow
+python-docx
+SpeechRecognition
+PyAudio
+pytesseract
+PyMuPDF
+pygames
