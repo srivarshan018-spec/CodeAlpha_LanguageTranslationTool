@@ -1,10 +1,8 @@
-
-
 \# 🌐 Lingua AI 3.0
 
 
 
-\### Intelligent Multilingual Language Translation Tool
+\### Intelligent Offline AI Language Translation Tool
 
 
 
@@ -14,9 +12,11 @@
 
 !\[GUI](https://img.shields.io/badge/GUI-CustomTkinter-green)
 
-!\[Internship](https://img.shields.io/badge/Internship-CodeAlpha-orange)
+!\[AI](https://img.shields.io/badge/AI-NLLB--200-purple)
 
-!\[Domain](https://img.shields.io/badge/Domain-Artificial%20Intelligence-purple)
+!\[Translation](https://img.shields.io/badge/Translation-Offline-success)
+
+!\[Internship](https://img.shields.io/badge/Internship-CodeAlpha-orange)
 
 
 
@@ -24,21 +24,29 @@
 
 
 
-Lingua AI 3.0 is a multilingual language translation
+Lingua AI 3.0 is an AI-powered multilingual language
 
-application developed using Python as part of the
+translation application developed using Python as part
 
-CodeAlpha Artificial Intelligence Internship.
+of the CodeAlpha Artificial Intelligence Internship.
 
 
 
-The application provides a modern graphical interface
+The application uses Meta's NLLB-200 Distilled 600M
 
-for translating text, recognizing speech, extracting
+neural machine translation model to translate text
 
-text from images and documents, and converting
+without requiring an active internet connection
 
-translated text into audio.
+after the initial model download.
+
+
+
+It provides a modern graphical interface with voice
+
+recognition, text-to-speech, document translation,
+
+automatic language detection and translation history.
 
 
 
@@ -46,7 +54,9 @@ translated text into audio.
 
 
 
-\- 🌍 Multilingual text translation
+\- 🌍 Offline AI-powered text translation
+
+\- 🗣️ 25 supported translation languages
 
 \- 🔍 Automatic source language detection
 
@@ -54,11 +64,9 @@ translated text into audio.
 
 \- 🔊 Text-to-speech conversion
 
-\- 📷 Image text extraction using OCR
-
 \- 📄 PDF, DOCX and TXT document import
 
-\- 💾 Translation export
+\- 💾 Translation export in TXT and DOCX formats
 
 \- 🕒 Translation history using SQLite
 
@@ -70,9 +78,73 @@ translated text into audio.
 
 \- 🌙 Dark and light themes
 
-\- 📝 Long text translation
+\- 📝 Long text translation with automatic chunking
 
 \- ⚡ Background processing and error handling
+
+\- 🚫 No external API key required for text translation
+
+\- 🚫 No daily online translation request quota
+
+
+
+\## 🧠 AI Translation Model
+
+
+
+\- Model: NLLB-200 Distilled 600M
+
+\- Developed by: Meta AI
+
+\- Architecture: Transformer
+
+\- Parameters: 600 million
+
+\- Execution: Local CPU inference
+
+\- Model size: Approximately 2.5 GB
+
+\- Model license: CC-BY-NC 4.0
+
+
+
+Model:
+
+https://huggingface.co/facebook/nllb-200-distilled-600M
+
+
+
+The underlying model supports around 200 languages.
+
+The current application integrates 25 language codes.
+
+
+
+\## 🌍 Supported Languages
+
+
+
+| | | |
+
+|---|---|---|
+
+| English | Tamil | Hindi |
+
+| Telugu | Malayalam | Kannada |
+
+| Bengali | Marathi | Gujarati |
+
+| Urdu | French | German |
+
+| Spanish | Italian | Portuguese |
+
+| Russian | Japanese | Korean |
+
+| Simplified Chinese | Traditional Chinese | Arabic |
+
+| Thai | Turkish | Vietnamese |
+
+| Indonesian | | |
 
 
 
@@ -88,17 +160,23 @@ translated text into audio.
 
 | CustomTkinter | Graphical user interface |
 
-| Googletrans | Language translation |
+| NLLB-200 | Neural machine translation |
+
+| PyTorch | AI model execution |
+
+| Hugging Face Transformers | Model integration |
+
+| SentencePiece | Text tokenization |
+
+| Langdetect | Automatic language detection |
+
+| Googletrans | Language name mapping |
 
 | SpeechRecognition | Voice recognition |
 
 | gTTS | Text-to-speech |
 
 | Pygame | Audio playback |
-
-| Tesseract OCR | Image text extraction |
-
-| Pillow | Image processing |
 
 | PyMuPDF | PDF text extraction |
 
@@ -114,7 +192,47 @@ translated text into audio.
 
 
 
-Screenshots will be added soon.
+
+
+\### 🖥️ Main Dashboard
+
+
+
+!\[Main Dashboard](screenshots/dashboard.png)
+
+
+
+\### 🌍 Offline AI Translation
+
+
+
+!\[Offline Translation](screenshots/translation.png)
+
+
+
+\### 🔍 Automatic Language Detection
+
+
+
+!\[Auto Detection](screenshots/auto\_detect.png)
+
+
+
+\### 🕒 Translation History
+
+
+
+!\[Translation History](screenshots/history.png)
+
+
+
+\### ☀️ Light Mode
+
+
+
+!\[Light Mode](screenshots/light\_mode.png)
+
+
 
 
 
@@ -126,13 +244,47 @@ Screenshots will be added soon.
 
 &#x20;   ├── translator.py
 
-&#x20;   ├── test\_gui.py
+&#x20;   ├── offline\_engine.py
 
 &#x20;   ├── requirements.txt
 
 &#x20;   ├── README.md
 
-&#x20;   └── .gitignore
+&#x20;   ├── .gitignore
+
+&#x20;   └── screenshots/
+
+
+
+The translation\_history.db file is automatically
+
+created when the application runs.
+
+
+
+The AI model is stored in the local Hugging Face
+
+cache and is not included in the GitHub repository.
+
+
+
+\## 💻 System Requirements
+
+
+
+\- Windows 10 or Windows 11
+
+\- Python 3.12
+
+\- 8 GB RAM recommended for basic CPU inference
+
+\- At least 5 GB of available storage
+
+\- Internet connection for initial setup
+
+\- Microphone for voice recognition
+
+\- Dedicated GPU is not required
 
 
 
@@ -156,7 +308,15 @@ Screenshots will be added soon.
 
 
 
-\### 3. Install dependencies
+\### 3. Install CPU-only PyTorch
+
+
+
+&#x20;   py -3.12 -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+
+
+
+\### 4. Install the remaining dependencies
 
 
 
@@ -164,21 +324,47 @@ Screenshots will be added soon.
 
 
 
-\### 4. Install Tesseract OCR
+\### 5. Download the AI model
 
 
 
-Install Tesseract OCR separately for image text recognition.
+Keep your internet connection enabled.
 
 
 
-Make sure the Tesseract executable path is correctly
-
-configured in translator.py.
+Run the following commands in PowerShell:
 
 
 
-\### 5. Run the application
+&#x20;   $env:HF\_HUB\_OFFLINE = "0"
+
+&#x20;   $env:TRANSFORMERS\_OFFLINE = "0"
+
+
+
+&#x20;   py -3.12 -c "from transformers import AutoTokenizer, AutoModelForSeq2SeqLM; AutoTokenizer.from\_pretrained('facebook/nllb-200-distilled-600M'); AutoModelForSeq2SeqLM.from\_pretrained('facebook/nllb-200-distilled-600M')"
+
+
+
+The initial model download is approximately 2.5 GB.
+
+
+
+\### 6. Enable offline mode
+
+
+
+After the model has downloaded successfully, run:
+
+
+
+&#x20;   $env:HF\_HUB\_OFFLINE = "1"
+
+&#x20;   $env:TRANSFORMERS\_OFFLINE = "1"
+
+
+
+\### 7. Run the application
 
 
 
@@ -186,21 +372,57 @@ configured in translator.py.
 
 
 
+Text translation can now work without an internet
+
+connection.
+
+
+
+Set the offline environment variables again when
+
+opening a new PowerShell session.
+
+
+
 \## 📌 How to Use
 
 
 
-1\. Launch the application.
+1\. Launch Lingua AI 3.0.
 
 2\. Select the source and target languages.
 
-3\. Enter text or use voice input.
+3\. Alternatively, select Auto Detect.
 
-4\. Click the Translate button.
+4\. Enter text or import a document.
 
-5\. View the translated output.
+5\. Click Translate Now.
 
-6\. Listen to, copy or export the translation.
+6\. Wait for the AI model to generate the translation.
+
+7\. Listen to, copy or export the translated text.
+
+8\. Access previous translations using Translation History.
+
+
+
+\## 🔐 Privacy
+
+
+
+Text translation is processed locally on the user's
+
+computer using the downloaded AI model.
+
+
+
+Translation history is stored locally using SQLite.
+
+
+
+Voice recognition and text-to-speech use online
+
+services and require an internet connection.
 
 
 
@@ -208,15 +430,25 @@ configured in translator.py.
 
 
 
-\- Internet access is required for online translation,
+\- The initial AI model download requires internet.
 
-&#x20; speech recognition and text-to-speech.
+\- The first translation may take longer due to model loading.
 
-\- Translation services may impose request rate limits.
+\- Translation speed depends on CPU and available RAM.
 
-\- OCR accuracy depends on image quality.
+\- Voice recognition and text-to-speech require internet.
 
-\- Voice and audio support varies by language.
+\- Automatic language detection may be inaccurate for short text.
+
+\- Only 25 language codes are currently integrated.
+
+\- Scanned PDFs and image translation are not supported.
+
+\- Long documents may require additional processing time.
+
+\- AI-generated translations may contain inaccuracies.
+
+\- The NLLB-200 model is licensed for non-commercial use.
 
 
 
@@ -224,15 +456,21 @@ configured in translator.py.
 
 
 
-\- Offline AI-powered translation
+\- Expand translation support to around 200 languages
 
-\- Official translation API integration
+\- Offline speech recognition
 
-\- Improved voice recognition
+\- Offline text-to-speech
+
+\- Improved automatic language detection
+
+\- Faster AI model inference
 
 \- Real-time conversation translation
 
 \- Mobile application support
+
+\- Standalone Windows executable
 
 
 
@@ -266,6 +504,24 @@ GitHub: \[srivarshan018-spec](https://github.com/srivarshan018-spec)
 
 
 
+\## 🙏 Acknowledgements
+
+
+
+\- CodeAlpha
+
+\- Meta AI
+
+\- Hugging Face
+
+\- PyTorch
+
+\- CustomTkinter
+
+\- Open-source Python community
+
+
+
 \## ⭐ Support
 
 
@@ -281,6 +537,4 @@ the repository a star.
 
 
 Developed as part of the CodeAlpha AI Internship.
-
-
 

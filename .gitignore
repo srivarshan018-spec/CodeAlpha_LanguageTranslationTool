@@ -1,11 +1,46 @@
-.env
+
+# Python cache
 __pycache__/
-*.db
-*.sqlite3
-*.bin
-*.safetensors
-*.pt
+*.pyc
+*.pyo
+
+# Virtual environments
 venv/
 .venv/
-models/
+env/
+
+# Translation history
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup and testing files
+Backup/
+translator_*.py
+test_*.py
+
+# AI model files and cache
 .cache/
+models/
+huggingface/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Environment variables and secrets
+.env
+.env.*
+*.log
+
+# Temporary audio files
+*.mp3
+*.wav
+
+# Editor settings
+.vscode/
+.idea/
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini

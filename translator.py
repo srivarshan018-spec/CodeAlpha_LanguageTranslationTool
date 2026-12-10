@@ -6,11 +6,9 @@ from tkinter import messagebox, filedialog
 from googletrans import Translator, LANGUAGES
 from gtts import gTTS
 from gtts.lang import tts_langs
-from PIL import Image
 from docx import Document
 
 import speech_recognition as sr
-import pytesseract
 import pymupdf
 import pygame
 
@@ -36,12 +34,6 @@ ctk.set_default_color_theme("blue")
 APP_DIR = Path(__file__).resolve().parent
 DB_PATH = APP_DIR / "translation_history.db"
 
-tesseract_path = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
-
-if os.path.exists(tesseract_path):
-    pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
 
 # =====================================
@@ -265,67 +257,62 @@ def split_text(text, max_chars=4000):
 
 
 async def get_translation(text, source, target):
+    from offline_engine import translate_offline
+    from langdetect import detect
 
-    translated_parts = []
-    detected_source = source
+    language_map = {
+        "en": "eng_Latn",
+        "ta": "tam_Taml",
+        "hi": "hin_Deva",
+        "te": "tel_Telu",
+        "ml": "mal_Mlym",
+        "kn": "kan_Knda",
+        "bn": "ben_Beng",
+        "mr": "mar_Deva",
+        "gu": "guj_Gujr",
+        "ur": "urd_Arab",
+        "fr": "fra_Latn",
+        "de": "deu_Latn",
+        "es": "spa_Latn",
+        "it": "ita_Latn",
+        "pt": "por_Latn",
+        "ru": "rus_Cyrl",
+        "ja": "jpn_Jpan",
+        "ko": "kor_Hang",
+        "zh-cn": "zho_Hans",
+        "zh-tw": "zho_Hant",
+        "ar": "arb_Arab",
+        "th": "tha_Thai",
+        "tr": "tur_Latn",
+        "vi": "vie_Latn",
+        "id": "ind_Latn"
+    }
 
-    chunks = split_text(text, max_chars=4000)
+    if source == "auto":
+        try:
+            source = detect(text)
+        except Exception:
+            raise ValueError(
+                "Select source language manually."
+            )
 
-    async with Translator(
-        service_urls=["translate.googleapis.com"],
-        raise_exception=True
-    ) as translator:
+    if source not in language_map:
+        raise ValueError("Source language not supported.")
 
-        for i, chunk in enumerate(chunks):
+    if target not in language_map:
+        raise ValueError("Target language not supported.")
 
-            try:
+    if source == target:
+        return text, source
 
-                result = await asyncio.wait_for(
-                    translator.translate(
-                        chunk,
-                        src=source,
-                        dest=target
-                    ),
-                    timeout=15
-                )
-
-                translated = result.text.strip()
-
-                if not translated:
-                    raise Exception(
-                        "Empty translation received."
-                    )
-
-                translated_parts.append(translated)
-
-                if i == 0:
-                    detected_source = result.src
-
-            except asyncio.TimeoutError:
-
-                raise Exception(
-                    "Translation timed out. "
-                    "Please check your internet connection."
-                )
-
-            except Exception as error:
-
-                if "429" in str(error):
-
-                    raise Exception(
-                        "Google translation rate limit reached. "
-                        "Please try again later."
-                    ) from error
-
-                raise Exception(
-                    f"Translation failed: {error}"
-                ) from error
-
-    return (
-        " ".join(translated_parts),
-        detected_source
+    translated = await asyncio.to_thread(
+        translate_offline,
+        text,
+        language_map[source],
+        language_map[target]
     )
 
+    return translated, source
 
 
 # =====================================
@@ -358,13 +345,7 @@ def translate_text():
         return
 
     def task():
-
-        return asyncio.run(
-            asyncio.wait_for(
-                get_translation(text, source, target),
-                timeout=180
-            )
-        )
+        return asyncio.run(get_translation(text, source, target))
 
     def completed(result):
 
@@ -760,103 +741,6 @@ def speak_text(output=True):
 
 
 # =====================================
-# IMAGE TO TEXT - OCR
-# =====================================
-
-ocr_languages = {
-    "English": "eng",
-    "Tamil": "tam",
-    "Hindi": "hin",
-    "Malayalam": "mal",
-    "Telugu": "tel",
-    "Kannada": "kan",
-    "French": "fra",
-    "German": "deu",
-    "Spanish": "spa",
-    "Japanese": "jpn",
-    "Chinese (Simplified)": "chi_sim",
-    "Chinese (Traditional)": "chi_tra",
-    "Arabic": "ara",
-    "Korean": "kor",
-    "Russian": "rus"
-}
-
-
-def import_image():
-
-    if busy:
-        return
-
-    path = filedialog.askopenfilename(
-        title="Select an image",
-        filetypes=[
-            ("Images", "*.png *.jpg *.jpeg *.bmp *.tiff"),
-            ("All files", "*.*")
-        ]
-    )
-
-    if not path:
-        return
-
-    source = source_lang.get()
-
-    if source not in ocr_languages:
-
-        messagebox.showwarning(
-            "OCR Language",
-            "Select a supported image text language "
-            "before importing the image."
-        )
-        return
-
-    ocr_code = ocr_languages[source]
-
-    def task():
-
-        installed = pytesseract.get_languages(
-            config=""
-        )
-
-        if ocr_code not in installed:
-
-            raise Exception(
-                f"OCR language '{ocr_code}' is not "
-                "installed in Tesseract."
-            )
-
-        with Image.open(path) as image:
-
-            text = pytesseract.image_to_string(
-                image,
-                lang=ocr_code
-            )
-
-        if not text.strip():
-
-            raise Exception(
-                "No readable text found in the image."
-            )
-
-        return text.strip()
-
-    def completed(text):
-
-        set_input(text)
-        set_output("")
-
-        set_status(
-            "Image text extracted. Click Translate.",
-            "#22c55e"
-        )
-
-    start_task(
-        task,
-        completed,
-        "Extracting text from image..."
-    )
-
-
-# =====================================
 # DOCUMENT TRANSLATION
 # =====================================
 
@@ -916,7 +800,7 @@ def import_document():
 
             raise Exception(
                 "No text found. Scanned PDFs "
-                "require OCR."
+                "are not supported."
             )
 
         return text
@@ -1269,10 +1153,6 @@ sidebar_button(
 
 sidebar_button("Voice Input", voice_input)
 
-sidebar_button(
-    "Image Translation",
-    import_image
-)
 
 sidebar_button(
     "Document Translation",
@@ -1337,7 +1217,7 @@ ctk.CTkLabel(
 
 ctk.CTkLabel(
     main,
-    text="Translate text, voice, images and documents",
+    text="Translate text, voice and documents",
     text_color="gray",
     font=("Segoe UI", 13)
 ).pack(

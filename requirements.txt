@@ -5,6 +5,11 @@ Pillow
 python-docx
 SpeechRecognition
 PyAudio
-pytesseract
 PyMuPDF
-pygames
+pygame==2.6.1
+torch==2.15.0
+transformers==4.57.6
+sentencepiece
+accelerate
+protobuf
+langdetect==1.0.9
