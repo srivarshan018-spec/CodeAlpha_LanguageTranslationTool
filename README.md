@@ -1,26 +1,26 @@
-\# 🌐 Lingua AI 3.0
+﻿# 🌐 Lingua AI 3.0
 
 
 
-\### Intelligent Offline AI Language Translation Tool
+### Intelligent Offline AI Language Translation Tool
 
 
 
-!\[Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 
-!\[Platform](https://img.shields.io/badge/Platform-Windows-blue?logo=windows)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue?logo=windows)
 
-!\[GUI](https://img.shields.io/badge/GUI-CustomTkinter-green)
+![GUI](https://img.shields.io/badge/GUI-CustomTkinter-green)
 
-!\[AI](https://img.shields.io/badge/AI-NLLB--200-purple)
+![AI](https://img.shields.io/badge/AI-NLLB--200-purple)
 
-!\[Translation](https://img.shields.io/badge/Translation-Offline-success)
+![Translation](https://img.shields.io/badge/Translation-Offline-success)
 
-!\[Internship](https://img.shields.io/badge/Internship-CodeAlpha-orange)
+![Internship](https://img.shields.io/badge/Internship-CodeAlpha-orange)
 
 
 
-\## 📖 About the Project
+## 📖 About the Project
 
 
 
@@ -50,61 +50,61 @@ automatic language detection and translation history.
 
 
 
-\## ✨ Features
+## ✨ Features
 
 
 
-\- 🌍 Offline AI-powered text translation
+- 🌍 Offline AI-powered text translation
 
-\- 🗣️ 25 supported translation languages
+- 🗣️ 25 supported translation languages
 
-\- 🔍 Automatic source language detection
+- 🔍 Automatic source language detection
 
-\- 🎙️ Voice input and speech recognition
+- 🎙️ Voice input and speech recognition
 
-\- 🔊 Text-to-speech conversion
+- 🔊 Text-to-speech conversion
 
-\- 📄 PDF, DOCX and TXT document import
+- 📄 PDF, DOCX and TXT document import
 
-\- 💾 Translation export in TXT and DOCX formats
+- 💾 Translation export in TXT and DOCX formats
 
-\- 🕒 Translation history using SQLite
+- 🕒 Translation history using SQLite
 
-\- 🔎 Searchable language selection
+- 🔎 Searchable language selection
 
-\- 🔄 Language swapping
+- 🔄 Language swapping
 
-\- 📋 Copy and clear options
+- 📋 Copy and clear options
 
-\- 🌙 Dark and light themes
+- 🌙 Dark and light themes
 
-\- 📝 Long text translation with automatic chunking
+- 📝 Long text translation with automatic chunking
 
-\- ⚡ Background processing and error handling
+- ⚡ Background processing and error handling
 
-\- 🚫 No external API key required for text translation
+- 🚫 No external API key required for text translation
 
-\- 🚫 No daily online translation request quota
-
-
-
-\## 🧠 AI Translation Model
+- 🚫 No daily online translation request quota
 
 
 
-\- Model: NLLB-200 Distilled 600M
+## 🧠 AI Translation Model
 
-\- Developed by: Meta AI
 
-\- Architecture: Transformer
 
-\- Parameters: 600 million
+- Model: NLLB-200 Distilled 600M
 
-\- Execution: Local CPU inference
+- Developed by: Meta AI
 
-\- Model size: Approximately 2.5 GB
+- Architecture: Transformer
 
-\- Model license: CC-BY-NC 4.0
+- Parameters: 600 million
+
+- Execution: Local CPU inference
+
+- Model size: Approximately 2.5 GB
+
+- Model license: CC-BY-NC 4.0
 
 
 
@@ -120,7 +120,7 @@ The current application integrates 25 language codes.
 
 
 
-\## 🌍 Supported Languages
+## 🌍 Supported Languages
 
 
 
@@ -148,7 +148,7 @@ The current application integrates 25 language codes.
 
 
 
-\## 🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 
 
@@ -188,63 +188,63 @@ The current application integrates 25 language codes.
 
 
 
-\## 📸 Application Screenshots
+## 📸 Application Screenshots
 
 
 
 
 
-\### 🖥️ Main Dashboard
+### 🖥️ Main Dashboard
 
 
 
-!\[Main Dashboard](screenshots/dashboard.png)
+![Main Dashboard](screenshots/dashboard.png)
 
 
 
-\### 🌍 Offline AI Translation
+### 🌍 Offline AI Translation
 
 
 
-!\[Offline Translation](screenshots/translation.png)
+![Offline Translation](screenshots/translation.png)
 
 
 
-\### 🔍 Automatic Language Detection
+### 🔍 Automatic Language Detection
 
 
 
-!\[Auto Detection](screenshots/auto\_detect.png)
+![Auto Detection](screenshots/auto_detect.png)
 
 
 
-\### 🕒 Translation History
+### 🕒 Translation History
 
 
 
-!\[Translation History](screenshots/history.png)
+![Translation History](screenshots/history.png)
 
 
 
-\### ☀️ Light Mode
+### ☀️ Light Mode
 
 
 
-!\[Light Mode](screenshots/light\_mode.png)
+![Light Mode](screenshots/light_mode.png)
 
 
 
 
 
-\## 📁 Project Structure
+## 📁 Project Structure
 
 
 
-&#x20;   CodeAlpha\_LanguageTranslationTool/
+&#x20;   CodeAlpha_LanguageTranslationTool/
 
 &#x20;   ├── translator.py
 
-&#x20;   ├── offline\_engine.py
+&#x20;   ├── offline_engine.py
 
 &#x20;   ├── requirements.txt
 
@@ -256,7 +256,7 @@ The current application integrates 25 language codes.
 
 
 
-The translation\_history.db file is automatically
+The translation_history.db file is automatically
 
 created when the application runs.
 
@@ -268,47 +268,47 @@ cache and is not included in the GitHub repository.
 
 
 
-\## 💻 System Requirements
+## 💻 System Requirements
 
 
 
-\- Windows 10 or Windows 11
+- Windows 10 or Windows 11
 
-\- Python 3.12
+- Python 3.12
 
-\- 8 GB RAM recommended for basic CPU inference
+- 8 GB RAM recommended for basic CPU inference
 
-\- At least 5 GB of available storage
+- At least 5 GB of available storage
 
-\- Internet connection for initial setup
+- Internet connection for initial setup
 
-\- Microphone for voice recognition
+- Microphone for voice recognition
 
-\- Dedicated GPU is not required
-
-
-
-\## 🚀 Installation
+- Dedicated GPU is not required
 
 
 
-\### 1. Clone the repository
+## 🚀 Installation
 
 
 
-&#x20;   git clone https://github.com/srivarshan018-spec/CodeAlpha\_LanguageTranslationTool.git
+### 1. Clone the repository
 
 
 
-\### 2. Open the project folder
+&#x20;   git clone https://github.com/srivarshan018-spec/CodeAlpha_LanguageTranslationTool.git
 
 
 
-&#x20;   cd CodeAlpha\_LanguageTranslationTool
+### 2. Open the project folder
 
 
 
-\### 3. Install CPU-only PyTorch
+&#x20;   cd CodeAlpha_LanguageTranslationTool
+
+
+
+### 3. Install CPU-only PyTorch
 
 
 
@@ -316,7 +316,7 @@ cache and is not included in the GitHub repository.
 
 
 
-\### 4. Install the remaining dependencies
+### 4. Install the remaining dependencies
 
 
 
@@ -324,7 +324,7 @@ cache and is not included in the GitHub repository.
 
 
 
-\### 5. Download the AI model
+### 5. Download the AI model
 
 
 
@@ -336,13 +336,13 @@ Run the following commands in PowerShell:
 
 
 
-&#x20;   $env:HF\_HUB\_OFFLINE = "0"
+&#x20;   $env:HF_HUB_OFFLINE = "0"
 
-&#x20;   $env:TRANSFORMERS\_OFFLINE = "0"
+&#x20;   $env:TRANSFORMERS_OFFLINE = "0"
 
 
 
-&#x20;   py -3.12 -c "from transformers import AutoTokenizer, AutoModelForSeq2SeqLM; AutoTokenizer.from\_pretrained('facebook/nllb-200-distilled-600M'); AutoModelForSeq2SeqLM.from\_pretrained('facebook/nllb-200-distilled-600M')"
+&#x20;   py -3.12 -c "from transformers import AutoTokenizer, AutoModelForSeq2SeqLM; AutoTokenizer.from_pretrained('facebook/nllb-200-distilled-600M'); AutoModelForSeq2SeqLM.from_pretrained('facebook/nllb-200-distilled-600M')"
 
 
 
@@ -350,7 +350,7 @@ The initial model download is approximately 2.5 GB.
 
 
 
-\### 6. Enable offline mode
+### 6. Enable offline mode
 
 
 
@@ -358,13 +358,13 @@ After the model has downloaded successfully, run:
 
 
 
-&#x20;   $env:HF\_HUB\_OFFLINE = "1"
+&#x20;   $env:HF_HUB_OFFLINE = "1"
 
-&#x20;   $env:TRANSFORMERS\_OFFLINE = "1"
+&#x20;   $env:TRANSFORMERS_OFFLINE = "1"
 
 
 
-\### 7. Run the application
+### 7. Run the application
 
 
 
@@ -384,29 +384,29 @@ opening a new PowerShell session.
 
 
 
-\## 📌 How to Use
+## 📌 How to Use
 
 
 
-1\. Launch Lingua AI 3.0.
+1. Launch Lingua AI 3.0.
 
-2\. Select the source and target languages.
+2. Select the source and target languages.
 
-3\. Alternatively, select Auto Detect.
+3. Alternatively, select Auto Detect.
 
-4\. Enter text or import a document.
+4. Enter text or import a document.
 
-5\. Click Translate Now.
+5. Click Translate Now.
 
-6\. Wait for the AI model to generate the translation.
+6. Wait for the AI model to generate the translation.
 
-7\. Listen to, copy or export the translated text.
+7. Listen to, copy or export the translated text.
 
-8\. Access previous translations using Translation History.
+8. Access previous translations using Translation History.
 
 
 
-\## 🔐 Privacy
+## 🔐 Privacy
 
 
 
@@ -426,73 +426,73 @@ services and require an internet connection.
 
 
 
-\## ⚠️ Limitations
+## ⚠️ Limitations
 
 
 
-\- The initial AI model download requires internet.
+- The initial AI model download requires internet.
 
-\- The first translation may take longer due to model loading.
+- The first translation may take longer due to model loading.
 
-\- Translation speed depends on CPU and available RAM.
+- Translation speed depends on CPU and available RAM.
 
-\- Voice recognition and text-to-speech require internet.
+- Voice recognition and text-to-speech require internet.
 
-\- Automatic language detection may be inaccurate for short text.
+- Automatic language detection may be inaccurate for short text.
 
-\- Only 25 language codes are currently integrated.
+- Only 25 language codes are currently integrated.
 
-\- Scanned PDFs and image translation are not supported.
+- Scanned PDFs and image translation are not supported.
 
-\- Long documents may require additional processing time.
+- Long documents may require additional processing time.
 
-\- AI-generated translations may contain inaccuracies.
+- AI-generated translations may contain inaccuracies.
 
-\- The NLLB-200 model is licensed for non-commercial use.
-
-
-
-\## 🔮 Future Enhancements
+- The NLLB-200 model is licensed for non-commercial use.
 
 
 
-\- Expand translation support to around 200 languages
-
-\- Offline speech recognition
-
-\- Offline text-to-speech
-
-\- Improved automatic language detection
-
-\- Faster AI model inference
-
-\- Real-time conversation translation
-
-\- Mobile application support
-
-\- Standalone Windows executable
+## 🔮 Future Enhancements
 
 
 
-\## 🎓 Internship Details
+- Expand translation support to around 200 languages
+
+- Offline speech recognition
+
+- Offline text-to-speech
+
+- Improved automatic language detection
+
+- Faster AI model inference
+
+- Real-time conversation translation
+
+- Mobile application support
+
+- Standalone Windows executable
 
 
 
-\- Organization: CodeAlpha
-
-\- Domain: Artificial Intelligence
-
-\- Project: Language Translation Tool
-
-\- Application Name: Lingua AI 3.0
+## 🎓 Internship Details
 
 
 
-\## 👨‍💻 Developer
+- Organization: CodeAlpha
+
+- Domain: Artificial Intelligence
+
+- Project: Language Translation Tool
+
+- Application Name: Lingua AI 3.0
 
 
 
-\*\*K V Srivarshan\*\*
+## 👨‍💻 Developer
+
+
+
+**K V Srivarshan**
 
 
 
@@ -500,29 +500,29 @@ Information Technology Student
 
 
 
-GitHub: \[srivarshan018-spec](https://github.com/srivarshan018-spec)
+GitHub: [srivarshan018-spec](https://github.com/srivarshan018-spec)
 
 
 
-\## 🙏 Acknowledgements
+## 🙏 Acknowledgements
 
 
 
-\- CodeAlpha
+- CodeAlpha
 
-\- Meta AI
+- Meta AI
 
-\- Hugging Face
+- Hugging Face
 
-\- PyTorch
+- PyTorch
 
-\- CustomTkinter
+- CustomTkinter
 
-\- Open-source Python community
+- Open-source Python community
 
 
 
-\## ⭐ Support
+## ⭐ Support
 
 
 
@@ -532,9 +532,10 @@ the repository a star.
 
 
 
-\---
+---
 
 
 
 Developed as part of the CodeAlpha AI Internship.
+
 
